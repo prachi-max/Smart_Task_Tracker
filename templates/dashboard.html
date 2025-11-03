@@ -1,0 +1,41 @@
+ {% extends "layout.html" %}
+{% block content %}
+  <h2>Your Dashboard</h2>
+
+  <section>
+    <h3>Add Task</h3>
+    <form method="post" action="/tasks/add">
+      <input name="title" placeholder="Task title" required />
+      <input name="category" placeholder="Category (optional)" />
+      <input name="description" placeholder="Description (optional)" />
+      <button type="submit">Add Task</button>
+    </form>
+  </section>
+
+  <section>
+    <h3>Your Tasks</h3>
+    {% if tasks %}
+      <ul>
+        {% for t in tasks %}
+          <li>
+            <strong class="{{ 'completed' if t.is_completed else '' }}">{{ t.title }}</strong>
+            <small>({{ t.category or 'General' }})</small>
+            <div>
+              <form method="post" action="/tasks/{{ t.id }}/toggle" style="display:inline">
+                <button type="submit">{{ 'Undo' if t.is_completed else 'Done' }}</button>
+              </form>
+              <form method="post" action="/tasks/{{ t.id }}/delete" style="display:inline" onsubmit="return confirm('Delete this task?')">
+                <button type="submit">Delete</button>
+              </form>
+            </div>
+            <p>{{ t.description }}</p>
+          </li>
+        {% endfor %}
+      </ul>
+    {% else %}
+      <p>No tasks yet.</p>
+    {% endif %}
+  </section>
+{% endblock %} 
+
+

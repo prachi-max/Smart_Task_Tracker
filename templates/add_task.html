@@ -1,0 +1,33 @@
+{% extends "layout.html" %}
+{% block content %}
+<div class="container">
+  <h2>Add New Task</h2>
+
+  <form action="/tasks/add" method="post" class="task-form">
+    <div>
+      <label for="title">Title:</label><br>
+      <input type="text" id="title" name="title" placeholder="Enter task title" required>
+    </div>
+
+    <div style="margin-top:10px;">
+      <label for="description">Description:</label><br>
+      <textarea id="description" name="description" rows="3" placeholder="Write a short description..."></textarea>
+    </div>
+
+    <div style="margin-top:10px;">
+      <label for="category">Category:</label><br>
+      <input type="text" id="category" name="category" placeholder="Work, Study, Personal..." />
+    </div>
+
+    <div style="margin-top:20px;">
+      <button type="submit" class="btn">Add Task</button>
+    </div>
+  </form>
+
+  <p style="margin-top:20px;">
+    <a href="/dashboard">← Back to Dashboard</a>
+  </p>
+</div>
+{% endblock %} 
+
+
